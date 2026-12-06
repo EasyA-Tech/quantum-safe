@@ -1,0 +1,5 @@
+{
+  "name": "sample",
+  "engines": { "node": "18" },
+  "dependencies": { "jsonwebtoken": "^9.0.0", "ethers": "^6.13.0", "@noble/post-quantum": "^0.7.1", "express": "^5.0.0" }
+}

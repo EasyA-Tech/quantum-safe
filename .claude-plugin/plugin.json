@@ -1,0 +1,8 @@
+{
+  "name": "quantum-safe",
+  "version": "0.1.0",
+  "description": "Audit a codebase for quantum-vulnerable cryptography and migrate it to post-quantum algorithms (ML-KEM, ML-DSA, SLH-DSA), including blockchain keys.",
+  "author": { "name": "EasyA" },
+  "license": "MIT",
+  "keywords": ["post-quantum", "cryptography", "security", "ml-kem", "ml-dsa", "blockchain", "cbom"]
+}

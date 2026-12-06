@@ -1,0 +1,30 @@
+name: Upstream check
+
+# Monthly: lists the releases the skill's references depend on that changed since
+# tools/upstream.json was last updated, and opens an issue for a maintainer.
+on:
+  schedule:
+    - cron: '17 6 3 * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - id: check
+        run: node tools/check-upstream.mjs > upstream.md
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      - run: cat upstream.md >> "$GITHUB_STEP_SUMMARY"
+      - if: steps.check.outputs.changed == 'true' || github.event_name == 'workflow_dispatch'
+        run: gh issue create --title "Upstream check $(date -u +%Y-%m)" --body-file upstream.md
+        env:
+          GH_TOKEN: ${{ github.token }}

@@ -1,0 +1,14 @@
+{
+  "name": "quantum-safe",
+  "description": "Post-quantum cryptography audit and migration for codebases.",
+  "owner": {
+    "name": "EasyA"
+  },
+  "plugins": [
+    {
+      "name": "quantum-safe",
+      "source": "./",
+      "description": "Audit a codebase for quantum-vulnerable cryptography and migrate it to post-quantum algorithms."
+    }
+  ]
+}

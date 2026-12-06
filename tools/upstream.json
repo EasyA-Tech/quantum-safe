@@ -1,0 +1,17 @@
+{
+  "checked": "2026-12-04",
+  "versions": {
+    "node": "v26.14.0",
+    "go": "go1.27.4",
+    "openssl": "openssl-4.1.1",
+    "jdk": "27",
+    "dotnet": "11.0.0",
+    "pyca-cryptography": "51.0.1",
+    "rustls": "0.23.48",
+    "bouncycastle": "1.80",
+    "noble-post-quantum": "0.7.1",
+    "openssh": "V_10_6_P2",
+    "traefik": "v3.8.0",
+    "caddy": "v2.11.9"
+  }
+}

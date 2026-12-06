@@ -1,0 +1,13 @@
+{
+  "name": "quantum-safe",
+  "version": "0.1.0",
+  "private": true,
+  "description": "An agent skill that audits codebases for quantum-vulnerable cryptography and migrates them to post-quantum algorithms.",
+  "license": "MIT",
+  "type": "module",
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "scan": "node skills/quantum-safe/scripts/scan.mjs"
+  }
+}

@@ -1,0 +1,12 @@
+services:
+  proxy:
+    image: traefik:v3.2 # expect: none
+    command:
+      - --certificatesresolvers.le.acme.tlschallenge=true # expect: P2
+      - --certificatesresolvers.le.acme.keytype=EC384 # expect: P2
+  web:
+    image: nginx:1.27-alpine # expect: none
+    labels:
+      - traefik.http.routers.web.tls=true # expect: none
+      - traefik.http.routers.web.tls.certresolver=le # expect: P2
+  - run: cosign sign --yes ghcr.io/example/app@${DIGEST} # expect: P2
